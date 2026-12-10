@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<!-- BEGIN -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEIIAW's Tetr.io handbook</title>
+    <meta name="title" content="MEIIAW's Tetr.io handbook">
+    <meta name="description" content="[STILL IN DEVELOPMENT] Tired of having to look at multiple wikis? Problem solved :3">
+    <link rel="stylesheet" href="a/stylesheet.css">
+    <link rel="icon" href="a/favicon.png">
+</head>
+<!-- END  -->
+<body>
+
+    <aside>
+        <nav class="top-nav">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#rotations" navid="#nav-spins">Spins</a></li>
+                <li><a href="#openers" navid="#nav-openers">Openers</a></li>
+                <li><a href="#setups" navid="#nav-setups">Setups</a></li>
+                <li><a href="#ds" navid="#nav-ds">Downstacking</a></li>
+                <li><a href="#credits">Credits</a></li>
+            </ul>
+        </nav>
+            <img src="a/tachyon.png" id="tachyon">
+       <nav class="bottom-nav">
+            <ul id="nav-spins" class="navbar">
+                <li><a href="">spins1</a></li>
+                <li><a href="">2</a></li>
+                <li><a href="">3</a></li>
+                <li><a href="">4</a></li>
+                <li><a href="">5</a></li>
+                <li><a href="">6</a></li>
+            </ul>
+            <ul id="nav-openers" class="navbar">
+                <li><a href="">openers1</a></li>
+                <li><a href="">2</a></li>
+                <li><a href="">3</a></li>
+                <li><a href="">4</a></li>
+                <li><a href="">5</a></li>
+                <li><a href="">6</a></li>
+            </ul>
+            <ul id="nav-setups" class="navbar">
+                <li><a href="">setups1</a></li>
+                <li><a href="">2</a></li>
+                <li><a href="">3</a></li>
+                <li><a href="">4</a></li>
+                <li><a href="">5</a></li>
+                <li><a href="">6</a></li>
+            </ul>
+            <ul id="nav-ds" class="navbar">
+                <li><a href="">ds1</a></li>
+                <li><a href="">2</a></li>
+                <li><a href="">3</a></li>
+                <li><a href="">4</a></li>
+                <li><a href="">5</a></li>
+                <li><a href="">6</a></li>
+            </ul>
+        </nav>
+    </aside>
+<!--falalalalalalalalalalalalalalalalalalalalalalalalalallalalalalalalalalalalalalalalalalalalalalalalalalal -->
+    <main>
+        <section id="home" class="page active">
+            <div class="content">
+                <p>home</p>
+            </div>
+        </section>
+        <section id="rotations" class="page">
+            <div class="content">
+                <p>rotations</p>
+            </div>
+        </section>
+        <section id="openers" class="page">
+            <div class="content">
+                <p>openers</p>
+            </div>
+        </section>
+        <section id="setups" class="page">
+            <div class="content">
+                <p>setups</p>
+            </div>
+        </section>
+        <section id="ds" class="page">
+            <div class="content">
+                <p>ds</p>
+            </div>
+        </section>
+        <section id="credits" class="page">
+            <div class="content">
+                <p>credits<br>57_dayo(background)<br></p>
+            </div>
+        </section>
+    </main>
+    <script>
+        
+        const links = document.querySelectorAll('nav a');
+        const pages =  document.querySelectorAll('.page');
+        const navbars =  document.querySelectorAll('.navbar');
+        
+        links.forEach((link) => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                const targetSelector = link.getAttribute('href');
+                const targetNav = link.getAttribute('navid');
+                
+                links.forEach((l) => l.classList.remove('active'));
+                pages.forEach((p) => p.classList.remove('active'));
+                navbars.forEach((p) => p.classList.remove('active'));
+                
+                link.classList.add('active');
+                document.querySelector(targetSelector)?.classList.add('active');
+                document.querySelector(targetNav)?.classList.add('active');
+            });
+        });
+        
+        const tachyon = document.querySelector('#tachyon');
+        const mainNav = document.querySelector('.top-nav');
+        
+        tachyon.addEventListener('click',  () => {
+            mainNav.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
